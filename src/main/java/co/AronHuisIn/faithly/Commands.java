@@ -52,7 +52,7 @@ public class Commands implements CommandExecutor {
         if (!(sender instanceof Player player)) return false;
         if (command.getName().equals("religion")) {
             if (args.length == 1) {
-                if (args[0].equals(plugin.ISLAM) || args[0].equals(plugin.ATHEISM) || args[0].equals(plugin.CHRISTIANITY) || args[0].equals(plugin.HINDUISM)) {
+                if (args[0].equals(plugin.ATHEISM)) {
                     // Изменено: работа с конфигом игроков
                     plugin.getPlayerConfig().getConfig().set("players." + player.getName(), args[0]);
                     plugin.getPlayerConfig().saveConfig();
@@ -160,8 +160,7 @@ public class Commands implements CommandExecutor {
         if (section != null) for (String key : section.getKeys(false)) {
             String owner = section.getString(key + ".owner");
             if (owner != null && owner.equalsIgnoreCase(player.getName()) &&
-                    !key.equals(plugin.ATHEISM) && !key.equals(plugin.ISLAM) && !key.equals(plugin.HINDUISM)
-            && !key.equals(plugin.CHRISTIANITY)) return key;
+                    !key.equals(plugin.ATHEISM)) return key;
         }
 
         return "";

@@ -38,9 +38,6 @@ public class TabComplete implements TabCompleter {
                 }
                 if (!argList.contains(plugin.ATHEISM)) {
                     argList.add(plugin.ATHEISM);
-                    argList.add(plugin.CHRISTIANITY);
-                    argList.add(plugin.ISLAM);
-                    argList.add(plugin.HINDUISM);
                 }
                 return argList.stream().filter(arg -> arg.startsWith(args[0])).collect(Collectors.toList());
             }

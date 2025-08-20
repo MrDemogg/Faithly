@@ -44,18 +44,13 @@ public final class Faithly extends JavaPlugin implements Listener {
     NamespacedKey RELIGION_KEY = new NamespacedKey(this, "religion");
     NamespacedKey MAIN_KEY = new NamespacedKey(this, "main");
 
-    String CHRISTIANITY = "christianity";
-    String ISLAM = "islam";
     String ATHEISM = "atheism";
-    String HINDUISM = "hinduism";
 
     String AUTHOR = "CreateKesha";
 
     private PlayerConfig playerConfig; // Добавлено
 
     private final Map<Item, BukkitRunnable> activeSpheres = new HashMap<>();
-
-    List<String> default_SINS_talk = Arrays.asList("лох", "пидор", "сука", "шлюха", "твоямать", "еблан", "соси", "я маг", "бога нет", "я атеист", "долбаеб", "долбаёб", "долбоеб", "долбоёб");
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent e) {
@@ -102,15 +97,7 @@ public final class Faithly extends JavaPlugin implements Listener {
 
         Bukkit.getPluginManager().registerEvents(this,this);
 
-        if (!playerConfig.getConfig().contains("religions.islam") || !playerConfig.getConfig().contains("religions.christianity") || !playerConfig.getConfig().contains("religions.hinduism")) {
-            getConfig().set("religions.islam.blocked_items", Arrays.asList("porkchop", "COOKED_PORKCHOP"));
-            getConfig().set("religions.islam.blocked_talks", default_SINS_talk);
-            getConfig().set("religions.islam.owner", AUTHOR);
-            getConfig().set("religions.hinduism.blocked_talks", default_SINS_talk);
-            getConfig().set("religions.hinduism.blocked_items", Arrays.asList("BEEF", "COOKED_BEEF"));
-            getConfig().set("religions.hinduism.owner", AUTHOR);
-            getConfig().set("religions.christianity.owner", AUTHOR);
-            getConfig().set("religions.christianity.blocked_talks", default_SINS_talk);
+        if (!getConfig().contains("religions.atheism")) {
             getConfig().set("religions.atheism.owner", AUTHOR);
             getConfig().set("religions.atheism.blocked_talks", new ArrayList<>());
             getConfig().set("religions.atheism.blocked_items", new ArrayList<>());
