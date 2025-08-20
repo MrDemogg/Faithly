@@ -1,0 +1,23 @@
+name: Faithly
+version: '1'
+main: co.AronHuisIn.faithly.Faithly
+api-version: '1.21'
+
+commands:
+  religion:
+    usage: /religion
+    description: |
+      Управление религией:
+      - create: создать новую религию
+      - block/allow: управление запретами (держа в руках артефакт религии)
+      - reload: перезагрузка
+      - Типы: words, item, blocks
+    tab-complete: 1
+    error-message: /religion <religion> <to do>
+    permission: faithly.religion
+
+permissions:
+  faithly.religion:
+    default: true
+  faithly.op:
+    default: op
