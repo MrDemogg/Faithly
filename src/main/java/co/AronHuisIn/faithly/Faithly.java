@@ -117,8 +117,8 @@ public final class Faithly extends JavaPlugin implements Listener {
             saveConfig();
         }
 
-        getCommand("religion").setExecutor(new Commands(this));
-        getCommand("religion").setTabCompleter(new TabComplete(this));
+        Objects.requireNonNull(getCommand("religion")).setExecutor(new Commands(this));
+        Objects.requireNonNull(getCommand("religion")).setTabCompleter(new TabComplete(this));
 
     }
 
@@ -129,7 +129,7 @@ public final class Faithly extends JavaPlugin implements Listener {
     @EventHandler
     public void onChat(AsyncChatEvent event) {
         event.renderer((source, sourceDisplayName, message, viewer) -> {
-            if (playerConfig.getConfig().contains("players." + source.getName()) && !playerConfig.getConfig().getString("players." + source.getName()).equals(ATHEISM)) {
+            if (playerConfig.getConfig().contains("players." + source.getName()) && !Objects.requireNonNull(playerConfig.getConfig().getString("players." + source.getName())).equals(ATHEISM)) {
                 String religion = playerConfig.getConfig().getString("players." + source.getName());
                 if (getConfig().contains("religions." + religion)) {
                     String stringMessage = PlainTextComponentSerializer.plainText().serialize(message).replace(" ", "");
@@ -137,7 +137,7 @@ public final class Faithly extends JavaPlugin implements Listener {
 
                     SINS_talk.forEach(talk -> {
                         if (stringMessage.toLowerCase().contains(talk.toLowerCase().replace(" ", ""))) GodsPunishment(source);
-                        if (getConfig().getString("religions." + religion + ".owner").equals(source.getName())) {
+                        if (Objects.requireNonNull(getConfig().getString("religions." + religion + ".owner")).equals(source.getName())) {
                             for (int i = 0; i < 10; i++) GodsPunishment(source);
                         }
                     });
@@ -169,7 +169,7 @@ public final class Faithly extends JavaPlugin implements Listener {
 
                 if (blockedBlocks.contains(blockType.name())) {
                     GodsPunishment(player);
-                    if (getConfig().getString("religions." + religion + ".owner").equals(player.getName())) {
+                    if (Objects.requireNonNull(getConfig().getString("religions." + religion + ".owner")).equals(player.getName())) {
                         for (int i = 0; i < 10; i++) GodsPunishment(player);
                     }
                     event.setCancelled(true);
@@ -186,9 +186,9 @@ public final class Faithly extends JavaPlugin implements Listener {
         if (!pdc.has(RELIGION_KEY) && !SINS_items.isEmpty()) {
             for (String itemName : SINS_items) {
                 Material material = Material.matchMaterial(itemName);
-                if (material.equals(itemInMainHand.getType())) {
+                if (Objects.requireNonNull(material).equals(itemInMainHand.getType())) {
                     GodsPunishment(player);
-                    if (getConfig().getString("religions." + religion + ".owner").equals(player.getName())) {
+                    if (Objects.requireNonNull(getConfig().getString("religions." + religion + ".owner")).equals(player.getName())) {
                         for (int i = 0; i < 10; i++) GodsPunishment(player);
                     }
                     break;
@@ -221,7 +221,7 @@ public final class Faithly extends JavaPlugin implements Listener {
                     List<Component> appendLore = new ArrayList<>();
                     appendLore.add(Component.newline());
                     appendLore.add(Component.text("(Использовано)"));
-                    mainHandItemMeta.lore().addAll(appendLore);
+                    Objects.requireNonNull(mainHandItemMeta.lore()).addAll(appendLore);
                     playerConfig.getConfig().set("players." + player.getName(), itemReligion);
                     player.showTitle(Title.title(Component.text("Поздравляю!")
                             .color(TextColor.color(0xFFA558)), Component.text("Вы член " + itemReligion)));
@@ -256,7 +256,7 @@ public final class Faithly extends JavaPlugin implements Listener {
             Set<String> members = Objects.requireNonNull(playerConfig.getConfig().getConfigurationSection("players")).getKeys(false);
             getConfig().set("religions." + religion, null);
             for (String playerName : members) {
-                if (playerConfig.getConfig().getString("players." + playerName).equalsIgnoreCase(religion)) {
+                if (Objects.requireNonNull(playerConfig.getConfig().getString("players." + playerName)).equalsIgnoreCase(religion)) {
                     playerConfig.getConfig().set("players." + playerName, ATHEISM);
                     Player player = getServer().getPlayer(playerName);
                     if (player != null) {

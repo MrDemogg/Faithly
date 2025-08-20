@@ -69,15 +69,15 @@ public class Commands implements CommandExecutor {
             boolean religionExists = plugin.getConfig().contains("religions." + args[0]);
             ItemStack item = player.getInventory().getItemInMainHand();
             if (item.isEmpty()) {
-                sender.sendMessage(ChatColor.RED + "Возьми предмет в руку");
+                sender.sendMessage(Component.text("Возьми предмет в руку").color(TextColor.color(0xFF806C)));
                 return true;
             }
             if (!religionExists && item.getAmount() == 1) {
                 if (args[1].equals("create")) {
                     String ownedReligion = isReligionOwner(player);
                     if (!ownedReligion.isEmpty()) {
-                        sender.sendMessage(ChatColor.RED + "Вы уже являетесь владельцем религии " + ownedReligion);
-                        sender.sendMessage(ChatColor.RED + "Пожалуйста, сначала передайте владение другому игроку или уничтожьте её");
+                        sender.sendMessage(Component.text("Вы уже являетесь владельцем религии " + ownedReligion).color(TextColor.color(0xFF806C)));
+                        sender.sendMessage(Component.text("Пожалуйста, сначала передайте владение другому игроку или уничтожьте её").color(TextColor.color(0xFF806C)));
                         return false;
                     }
                     SetReligionItem(item, args[0], plugin, true);
@@ -91,18 +91,18 @@ public class Commands implements CommandExecutor {
                     plugin.saveConfig();
                 }
                 else {
-                    sender.sendMessage(ChatColor.RED + "Неправильный запрос");
+                    sender.sendMessage(Component.text("Неправильный запрос").color(TextColor.color(0xFF806C)));
                     return false;
                 }
             }
             if (!(args[1].equals("block") || args[1].equals("allow")) || !(args[2].equals("item") || args[2].equals("words") || args[2].equals("blocks"))) return false;
             if (!Objects.requireNonNull(plugin.getConfig().getString("religions." + args[0] + ".owner")).equalsIgnoreCase(player.getName())) {
-                sender.sendMessage(ChatColor.RED + "Нет доступа");
+                sender.sendMessage(Component.text("Нет доступа").color(TextColor.color(0xFF806C)));
                 return true;
             }
             PersistentDataContainerView persistentDataContainerView = item.getItemMeta().getPersistentDataContainer();
             if (!persistentDataContainerView.has(new NamespacedKey(plugin, "religion"))) {
-                sender.sendMessage(ChatColor.RED + "Возьми религиозный предмет");
+                sender.sendMessage(Component.text("Возьми религиозный предмет").color(TextColor.color(0xFF806C)));
                 return true;
             }
             List<String> SINS_talk = plugin.getConfig().getStringList("religions." + args[0] + ".blocked_talks");
@@ -114,7 +114,7 @@ public class Commands implements CommandExecutor {
                 }
                 if (args[2].equals("item")) {
                     if (Material.getMaterial(args[3].toUpperCase()) == null) {
-                        sender.sendMessage(ChatColor.RED + "Материала не существует или в названии ошибка мб");
+                        sender.sendMessage(Component.text("Материала не существует или в названии ошибка мб").color(TextColor.color(0xFF806C)));
                         return true;
                     }
                     if (!SINS_items.contains(args[3].toUpperCase())) SINS_items.add(args[3].toUpperCase());
@@ -122,7 +122,7 @@ public class Commands implements CommandExecutor {
                 if (args[2].equals("blocks")) {
                     Material blockMaterial = Material.getMaterial(args[3].toUpperCase());
                     if (blockMaterial == null || !blockMaterial.isBlock()) {
-                        sender.sendMessage(ChatColor.RED + "Такого блока не существует или это не блок");
+                        sender.sendMessage(Component.text("Такого блока не существует или это не блок").color(TextColor.color(0xFF806C)));
                         return true;
                     }
                     if (!SINS_blocks.contains(args[3].toUpperCase())) {
@@ -142,7 +142,7 @@ public class Commands implements CommandExecutor {
                     SINS_blocks.remove(args[3].toUpperCase());
                 }
             }
-            sender.sendMessage(ChatColor.GREEN + "Изменения выполнены");
+            sender.sendMessage(Component.text("Изменения выполнены").color(TextColor.color(0xA6FF6A)));
             plugin.getConfig().set("religions." + args[0] + ".blocked_talks", SINS_talk);
             plugin.getConfig().set("religions." + args[0] + ".blocked_items", SINS_items);
             plugin.getConfig().set("religions." + args[0] + ".blocked_blocks", SINS_blocks); // НОВОЕ
